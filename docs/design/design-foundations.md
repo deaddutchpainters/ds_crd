@@ -126,6 +126,16 @@ Each rule, and the question it raises for every new component.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
 
+## About the designer
+
+- **Role:** product designer, new to design systems. Explain each system idea (token tiers,
+  atoms vs. consumers, contracts) in plain words, with an example, before asking about it.
+- **Platforms:** web and iOS. A CRD covers both; iOS has no native checkbox, so the iOS
+  control is a decision to make, not a given.
+- **Challenge style:** gently, with the why and an example. Still ask for a reason whenever a
+  recommendation isn't taken.
+- **First component:** Checkbox (`tier: core`, `composition: basic`).
+
 ---
 
 # Part 2 · Working in Figma
