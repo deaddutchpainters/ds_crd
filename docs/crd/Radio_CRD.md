@@ -1,0 +1,224 @@
+---
+id: radio
+name: Radio
+version: 0.1.0
+format: 2
+lifecycle: requested
+tier: core
+composition: basic
+category: forms
+status:
+  requirements: complete
+  design_specs: not_started
+  implementation: not_started
+  docs_guidance: in_progress
+figma:
+docs_site:
+related_crds:
+  dependency: []
+  precedent: []
+last_updated: 2026-12-09
+---
+
+# CRD: Radio
+
+---
+
+# 1 · Requirements
+
+## Purpose
+
+Lets someone pick exactly one option from a short list, with every option visible so they can
+compare them before choosing.
+
+## Scope
+
+**In scope:** the whole question, meaning the group label, its options and its error message,
+on web and iOS.
+
+**Out of scope:**
+
+* Several picks allowed → Checkbox
+* Long lists → Select (planned)
+* A single yes/no that applies straight away → Switch (planned)
+* A single yes/no in a form → Checkbox
+* Switching what the page shows → Tabs (planned)
+
+## Anatomy
+
+* **Group label**: the question being asked
+* **Hint**: extra help below the group label. Optional
+* **Option**: one choice, made of a circle, a dot, an option label and an optional option
+  description
+* **Circle**: the round control
+* **Dot**: fills the circle of the selected option
+* **Option label**: the text naming the choice
+* **Option description**: a secondary line below the option label. Optional
+* **Error message**: says what's wrong and how to fix it. Shown only in the error state
+
+## Functional requirements
+
+* F1: Radio has a group label.
+* F2: Radio has two or more options.
+* F3: Each option has a circle and an option label.
+* F4: An option can have an option description, shown below its option label.
+* F5: Radio can have a hint, shown below the group label.
+* F6: Options stack vertically, one per row.
+* F7: The circle sits beside the first line of its option label.
+* F8: At most one option is selected at a time.
+* F9: Selecting an option deselects the option selected before it.
+* F10: The dot shows only in the circle of the selected option.
+* F11: Radio can start with no option selected or with one option selected. The consumer sets which.
+* F12: Once an option is selected, nothing returns Radio to having no option selected.
+* F13: Radio has one size.
+* F14: On iOS, Radio uses the same circle and dot as on web.
+
+## States
+
+* S1: Each option is either selected or unselected.
+* S2: Each option has a hover state, whether selected or unselected.
+* S3: Each option has a pressed state, whether selected or unselected.
+* S4: Each option has a focus state, shown around its circle.
+* S5: A single option can be disabled.
+* S6: A disabled option can't be selected.
+* S7: Radio as a whole can be disabled. No option in it can then be selected.
+* S8: Radio has an error state.
+* S9: The error message shows only in the error state.
+* S10: In the error state, every circle's border shows the error colour.
+* S11: The consumer sets the error state and supplies the error message. Radio doesn't
+  decide when it's invalid.
+
+## Behaviour
+
+* B1: Tab moves focus into Radio once, landing on the selected option.
+* B2: With no option selected, Tab lands on the first enabled option.
+* B3: Arrow keys move focus to the next or previous option and select it.
+* B4: Arrow keys skip disabled options.
+* B5: Arrow keys wrap from the last option to the first, and from the first to the last.
+* B6: Radio doesn't move focus when the error message appears.
+
+## Content
+
+* C1: Option labels wrap onto as many lines as they need and never truncate.
+* C2: The group label, hint, option descriptions and error message wrap and never truncate.
+* C3: Wrapped lines of an option label align with the start of its first line, not with the
+  circle.
+
+## Accessibility
+
+* A1: Each option announces its option label, whether it's selected, and its position, e.g.
+  "1 of 3".
+* A2: On iOS, VoiceOver announces each option as A1 describes.
+* A3: When focus enters Radio, the group label is announced, then the hint, then the error
+  message when shown.
+* A4: The circle and dot are hidden from assistive technology.
+
+## Integration
+
+**Composition rules:** none. Radio renders no other components.
+
+**Children:** none.
+
+**Used in:** nothing yet.
+
+## Ruled out
+
+* Horizontal layout: breaks with long or translated labels, on narrow screens and with option
+  descriptions.
+* A second size: no evidenced need yet.
+* Read-only state: a review page shows the answer as plain text instead.
+* Truncating text: loses words at 200% text size, with no way to reveal them on touch.
+* A hard limit on the number of options: it would block legitimate cases. Section 4 gives the
+  limit as advice.
+* Always starting empty, or always preselecting the first option: the right start depends on the
+  question (F11).
+* Arrow keys that move without selecting: breaks native behaviour and what screen reader users
+  expect.
+* Radio moving focus to itself on error: with several errors on a page, fields fight over focus.
+* Radio announcing its error without moving focus: the person hears the problem but has to find it.
+* An iOS checkmark list: a different anatomy, so in effect a second component.
+* Error tokens in the control set: no need yet for an error colour that changes per state.
+
+## Open questions
+
+None.
+
+## Notes
+
+---
+
+# 2 · Design specifications
+
+## Properties in Figma
+
+| Property | Type | Default | Options | Description |
+|---|---|---|---|---|
+
+## Design decisions
+
+* 2026-12-09: One component covers the group and its options, because single selection, the
+  keyboard and the error state only work, and can only be tested, at group level.
+* 2026-12-09: For a single yes/no, the out-of-scope route depends on when it takes effect:
+  Switch if straight away, Checkbox in a form. A Switch in a form implies an immediate effect
+  that doesn't happen.
+* 2026-12-09: The option description is part of the anatomy, so option labels stay short and
+  skimmable.
+* 2026-12-09: iOS uses the same circle and dot as web (F14): one design and one Figma set keep
+  the brand consistent. A2 makes up for iOS having no native radio.
+* 2026-12-09: The error state binds the existing Semantic error tokens and adds no new tokens.
+  Semantic already does the job, already passes contrast in Light and Dark, and keeps errors
+  identical across fields.
+* 2026-12-09: The form, not Radio, moves focus on error (B6), so focus behaves the same across
+  every field type.
+* 2026-12-09: The guidance on option count is set at about 5 options, tighter than the usual 7,
+  by the designer's choice.
+* 2026-12-09: The consumer decides when Radio is invalid (S11), the same atom-versus-consumer
+  split as B6.
+
+---
+
+# 3 · Implementation
+
+## Implementation decisions
+
+## Dev notes & deviations
+
+---
+
+# 4 · Documentation guidance
+
+## Usage
+
+**When to use:**
+
+* Someone must pick exactly one option from a short list, and seeing every option helps them
+  compare.
+
+**When not to use:**
+
+* Several picks allowed → Checkbox
+* More than about 5 options → Select (planned)
+* A single yes/no in a form → Checkbox
+* A single yes/no setting that applies straight away → Switch (planned)
+* Switching what the page shows → Tabs (planned)
+
+**Patterns:**
+
+* Preselect a safe, common choice, such as standard delivery. Start empty when there's no fair
+  default: surveys, consent, anything with a cost.
+* If "none" is a valid answer, add it as an option ("No preference"), because a selection can't
+  be cleared (F12).
+
+**Content:**
+
+* Keep option labels short, ideally one line. Put detail in the option description.
+* The error message says how to fix the problem: "Choose a delivery speed", not "Invalid".
+
+## Gotchas
+
+* A screen that acts on every pick, such as updating a price, acts on each option the person
+  arrows past. Act on submit instead (B3).
+* When Radio's error appears, the form must move focus to an error summary or to the first field
+  with an error (B6).
+
+---
