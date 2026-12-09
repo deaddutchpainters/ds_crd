@@ -1,7 +1,7 @@
 ---
 id: radio
 name: Radio
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: active
 tier: core
@@ -9,10 +9,10 @@ composition: basic
 category: forms
 status:
   requirements: complete
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/PR0j1DlwhYtWChqtq0xjn9/?node-id=2023-691
 docs_site:
 related_crds:
   dependency: []
@@ -138,6 +138,9 @@ on web and iOS.
 * Radio announcing its error without moving focus: the person hears the problem but has to find it.
 * An iOS checkmark list: a different anatomy, so in effect a second component.
 * Error tokens in the control set: no need yet for an error colour that changes per state.
+* A red fill for a selected option in the error state: Radio would stop matching Checkbox.
+* Material-style ring selection and halo hover, press and focus: needs new tokens and breaks the
+  match with Checkbox.
 
 ## Open questions
 
@@ -153,6 +156,18 @@ None.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| state | Variant | default | default, disabled, error | Set on Radio; its options follow (S7, S8) |
+| Group label | Text | Group label | | |
+| Show hint | Boolean | false | | |
+| Hint | Text | Hint | | |
+| Error message | Text | Error message | | Shows only in the error state (S9) |
+| Options | Slot | three options | forms/radio-option | Holds two or more options (F2) |
+| Option: value | Variant | unselected | unselected, selected | At most one option selected (F8). Figma can't enforce it; the code does |
+| Option: state | Variant | default | default, hover, pressed, focus, disabled | |
+| Option: error | Variant | false | false, true | Follows Radio's state, never set on its own. Never combines with disabled |
+| Option: Option label | Text | Option label | | |
+| Option: Show description | Boolean | false | | |
+| Option: Option description | Text | Option description | | |
 
 ## Design decisions
 
@@ -174,6 +189,16 @@ None.
   by the designer's choice.
 * 2026-12-09: The consumer decides when Radio is invalid (S11), the same atom-versus-consumer
   split as B6.
+* 2026-12-09: A selected option in the error state keeps its selected fill and gets a heavier
+  error border, because it matches Checkbox better. Chosen by the designer over a red fill.
+* 2026-12-09: Radio's look follows Checkbox, so the two controls read as one family.
+* 2026-12-09: Figma holds Radio as two sets, the group and its option, so every option state can
+  be designed and checked on its own.
+* 2026-12-09: Options sit in a slot, so designers can add or remove options (F2).
+* 2026-12-09: The dot's size comes from the existing spacing scale, so it needs no new size
+  token.
+* 2026-12-09: The group label is set a step heavier than the option labels; a heading would
+  outweigh the form around it.
 
 ---
 
