@@ -146,6 +146,7 @@ on web and iOS.
 * An error colour that changes per state: no need yet, so every status token points at the same
   error border.
 * A red fill for a selected option in the error state: Radio would stop matching Checkbox.
+* A heading for the group label: it would outweigh the form around it.
 * Material-style ring selection and halo hover, press and focus: needs new tokens and breaks the
   match with Checkbox.
 * An error setting on each option: an option added in Figma would stay unmarked.
@@ -197,7 +198,7 @@ None.
 * 2026-12-09: The consumer decides when Radio is invalid (S11), the same atom-versus-consumer
   split as B6.
 * 2026-12-09: A selected option in the error state keeps its selected fill and gets a heavier
-  error border, because it matches Checkbox better. Chosen by the designer over a red fill.
+  error border, because it matches Checkbox better.
 * 2026-12-09: Radio's look follows Checkbox, so the two controls read as one family.
 * 2026-12-09: Figma holds Radio as two sets, the group and its option, so every option state can
   be designed and checked on its own.
@@ -208,8 +209,7 @@ None.
   so options added in Figma turn red on their own.
 * 2026-12-11: The error announcement belongs to the consumer's error summary (A5), so several
   errors are heard once, together, matching B6.
-* 2026-12-09: The group label is set a step heavier than the option labels; a heading would
-  outweigh the form around it.
+* 2026-12-09: The group label is set a step heavier than the option labels.
 
 ---
 
