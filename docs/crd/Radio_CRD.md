@@ -17,7 +17,7 @@ docs_site:
 related_crds:
   dependency: []
   precedent: []
-last_updated: 2026-12-09
+last_updated: 2026-12-11
 ---
 
 # CRD: Radio
@@ -137,10 +137,13 @@ on web and iOS.
 * Radio moving focus to itself on error: with several errors on a page, fields fight over focus.
 * Radio announcing its error without moving focus: the person hears the problem but has to find it.
 * An iOS checkmark list: a different anatomy, so in effect a second component.
-* Error tokens in the control set: no need yet for an error colour that changes per state.
+* An error colour that changes per state: no need yet, so every status token points at the same
+  error border.
 * A red fill for a selected option in the error state: Radio would stop matching Checkbox.
 * Material-style ring selection and halo hover, press and focus: needs new tokens and breaks the
   match with Checkbox.
+* An error setting on each option: an option added in Figma would stay unmarked.
+* A disabled mode like the error one: about twice the tokens, with no need yet.
 
 ## Open questions
 
@@ -156,15 +159,14 @@ None.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
-| state | Variant | default | default, disabled, error | Set on Radio; its options follow (S7, S8) |
+| state | Variant | default | default, disabled, error | Set on Radio (S7, S8). Error reaches every option, including ones added later, through a variable mode |
 | Group label | Text | Group label | | |
 | Show hint | Boolean | false | | |
 | Hint | Text | Hint | | |
 | Error message | Text | Error message | | Shows only in the error state (S9) |
 | Options | Slot | three options | forms/radio-option | Holds two or more options (F2) |
 | Option: value | Variant | unselected | unselected, selected | At most one option selected (F8). Figma can't enforce it; the code does |
-| Option: state | Variant | default | default, hover, pressed, focus, disabled | |
-| Option: error | Variant | false | false, true | Follows Radio's state, never set on its own. Never combines with disabled |
+| Option: state | Variant | default | default, hover, pressed, focus, disabled | Set disabled by hand on an option added to a disabled Radio; Figma can't pass it down |
 | Option: Option label | Text | Option label | | |
 | Option: Show description | Boolean | false | | |
 | Option: Option description | Text | Option description | | |
@@ -180,9 +182,8 @@ None.
   skimmable.
 * 2026-12-09: iOS uses the same circle and dot as web (F14): one design and one Figma set keep
   the brand consistent. A2 makes up for iOS having no native radio.
-* 2026-12-09: The error state binds the existing Semantic error tokens and adds no new tokens.
-  Semantic already does the job, already passes contrast in Light and Dark, and keeps errors
-  identical across fields.
+* 2026-12-09: The error colour is the existing Semantic error colour, so errors look identical
+  across fields.
 * 2026-12-09: The form, not Radio, moves focus on error (B6), so focus behaves the same across
   every field type.
 * 2026-12-09: The guidance on option count is set at about 5 options, tighter than the usual 7,
@@ -197,6 +198,8 @@ None.
 * 2026-12-09: Options sit in a slot, so designers can add or remove options (F2).
 * 2026-12-09: The dot's size comes from the existing spacing scale, so it needs no new size
   token.
+* 2026-12-11: Radio's error state sets an error mode on a new Component-tier status collection,
+  so options added in Figma turn red on their own.
 * 2026-12-09: The group label is set a step heavier than the option labels; a heading would
   outweigh the form around it.
 
