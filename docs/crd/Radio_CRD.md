@@ -55,6 +55,7 @@ on web and iOS.
 * **Option label**: the text naming the choice
 * **Option description**: a secondary line below the option label. Optional
 * **Error message**: says what's wrong and how to fix it. Shown only in the error state
+* **Error icon**: the warning icon before the error message
 
 ## Functional requirements
 
@@ -111,13 +112,15 @@ on web and iOS.
 * A2: On iOS, VoiceOver announces each option as A1 describes.
 * A3: When focus enters Radio, the group label is announced, then the hint, then the error
   message when shown.
-* A4: The circle and dot are hidden from assistive technology.
+* A4: The circle, dot and error icon are hidden from assistive technology.
 
 ## Integration
 
-**Composition rules:** none. Radio renders no other components.
+**Composition rules:**
 
-**Children:** none.
+* I1: The error icon is always the alert icon and can't be swapped.
+
+**Children:** the alert icon (`icon/alert`), fixed, as the error icon.
 
 **Used in:** nothing yet.
 
