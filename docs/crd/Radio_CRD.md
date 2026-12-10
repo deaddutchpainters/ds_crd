@@ -113,6 +113,8 @@ on web and iOS.
 * A3: When focus enters Radio, the group label is announced, then the hint, then the error
   message when shown.
 * A4: The circle, dot and error icon are hidden from assistive technology.
+* A5: Radio doesn't announce its error message when it appears. The consumer's error summary
+  does.
 
 ## Integration
 
@@ -139,6 +141,7 @@ on web and iOS.
   expect.
 * Radio moving focus to itself on error: with several errors on a page, fields fight over focus.
 * Radio announcing its error without moving focus: the person hears the problem but has to find it.
+* Radio announcing its own error as it appears: with several errors, fields announce at once.
 * An iOS checkmark list: a different anatomy, so in effect a second component.
 * An error colour that changes per state: no need yet, so every status token points at the same
   error border.
@@ -203,6 +206,8 @@ None.
   token.
 * 2026-12-11: Radio's error state sets an error mode on a new Component-tier status collection,
   so options added in Figma turn red on their own.
+* 2026-12-11: The error announcement belongs to the consumer's error summary (A5), so several
+  errors are heard once, together, matching B6.
 * 2026-12-09: The group label is set a step heavier than the option labels; a heading would
   outweigh the form around it.
 
