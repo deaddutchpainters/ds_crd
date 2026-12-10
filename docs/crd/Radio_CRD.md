@@ -244,11 +244,20 @@ None.
   default: surveys, consent, anything with a cost.
 * If "none" is a valid answer, add it as an option ("No preference"), because a selection can't
   be cleared (F12).
+* Prefer hiding options people can't pick. If an option must stay visible, disable it and say why
+  in its option description, e.g. "Sold out today" (S5).
+* Disable the whole Radio only when something on the same screen will turn it on, and say what
+  unlocks it in the hint, e.g. "Enter your postcode to see delivery options". Otherwise hide it
+  (S7).
 
 **Content:**
 
+* Name what's being chosen in the group label ("Delivery speed", "Payment method"). Use a
+  question when the answer is about the person ("How did you hear about us?").
 * Keep option labels short, ideally one line. Put detail in the option description.
-* The error message says how to fix the problem: "Choose a delivery speed", not "Invalid".
+* With nothing selected, the error message says what to choose: "Choose a delivery speed", not
+  "Invalid". With an option selected, it says what's wrong with that option and what to do
+  instead: "Next day isn't available for your postcode. Choose another speed."
 
 ## Gotchas
 
