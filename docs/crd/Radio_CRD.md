@@ -1,7 +1,7 @@
 ---
 id: radio
 name: Radio
-version: 0.2.0
+version: 0.2.1
 format: 2
 lifecycle: active
 tier: core
@@ -10,7 +10,7 @@ category: forms
 status:
   requirements: complete
   design_specs: complete
-  implementation: not_started
+  implementation: in_progress
   docs_guidance: in_progress
 figma: https://www.figma.com/design/PR0j1DlwhYtWChqtq0xjn9/?node-id=2023-691
 docs_site:
@@ -217,7 +217,23 @@ None.
 
 ## Implementation decisions
 
+* 2026-12-11: Native radio inputs inside a fieldset whose legend is the group label, so the
+  browser supplies B1 to B5 and the A1 announcement rather than custom key handling.
+* 2026-12-11: Each option is named by its option label only, and its option description is
+  attached as a description, so the description isn't read twice.
+* 2026-12-11: The error state switches the fieldset to the control status error scope, the code
+  twin of the Figma Error mode, so every option inside follows (S10).
+* 2026-12-11: Options are passed as a list, each with a value, label, optional description and
+  disabled flag.
+
 ## Dev notes & deviations
+
+* F2 is a development warning, not an error: Radio still renders with fewer than two options.
+* A2 and F14 aren't built yet: this is the web build only.
+* A3 relies on the fieldset's description reaching screen readers, and support varies. Check
+  with VoiceOver and NVDA.
+* The B1 to B5 tests run on simulated keyboard input. Confirm them in real browsers.
+* F6, F7, C1 and C3 are checked by eye in the demo, not by unit tests.
 
 ---
 

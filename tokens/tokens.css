@@ -1,0 +1,207 @@
+/*
+ * Design tokens exported from the Figma file (Semantic, Component and Control status
+ * collections). Generated, not hand-edited: Figma is the authority.
+ *
+ * Themes: Light is the default. Put data-theme="dark" on any element to switch its subtree.
+ * Control status: put data-control-status="error" on an element to switch the controls inside
+ * it to their error borders (the Figma "Error" mode).
+ */
+
+/* Semantic, Light */
+:root,
+[data-theme="light"] {
+  --background-surface-base: #f4f4f4;
+  --background-surface-inverse: #131313;
+  --background-structure-base-neutral-default: #ffffff;
+  --background-structure-inverse-neutral-default: #252525;
+  --background-structure-base-neutral-subtle: #fafafa;
+  --background-structure-inverse-neutral-subtle: #1c1c1c;
+  --background-structure-base-accent-subtle: #f3effd;
+  --background-structure-inverse-accent-subtle: #2e176a;
+  --background-structure-base-accent-bold: #6b3fd9;
+  --background-structure-inverse-accent-bold: #e7defb;
+  --background-structure-base-error-subtle: #fcf1ef;
+  --background-structure-inverse-error-subtle: #401711;
+  --background-structure-base-warning-subtle: #fcf5e6;
+  --background-structure-inverse-warning-subtle: #332309;
+  --background-structure-base-success-subtle: #eff6f0;
+  --background-structure-inverse-success-subtle: #13291a;
+  --ink-base-neutral-default: #131313;
+  --ink-inverse-neutral-default: #fafafa;
+  --ink-base-neutral-subtle: #6e6e6e;
+  --ink-inverse-neutral-subtle: #a8a8a8;
+  --ink-base-accent-default: #5a2ec4;
+  --ink-inverse-accent-default: #ffe066;
+  --ink-base-action-default: #1a33e6;
+  --ink-inverse-action-default: #8c9dff;
+  --ink-base-action-hover: #1527a8;
+  --ink-inverse-action-hover: #bcc6ff;
+  --ink-base-action-pressed: #111c6b;
+  --ink-inverse-action-pressed: #dde2ff;
+  --ink-base-error-default: #7f2a1d;
+  --ink-inverse-error-default: #e5917f;
+  --ink-base-warning-default: #6b480d;
+  --ink-inverse-warning-default: #e5af4b;
+  --ink-base-success-default: #265332;
+  --ink-inverse-success-default: #85bc8f;
+  --border-base-neutral-subtle: #ececec;
+  --border-inverse-neutral-subtle: #303030;
+  --border-base-neutral-default: #e3e3e3;
+  --border-inverse-neutral-default: #3d3d3d;
+  --border-base-neutral-bold: #878787;
+  --border-inverse-neutral-bold: #878787;
+  --border-base-accent-default: #5a2ec4;
+  --border-inverse-accent-default: #b39af1;
+  --border-base-error-default: #be4630;
+  --border-inverse-error-default: #d56650;
+  --border-base-warning-default: #b07812;
+  --border-inverse-warning-default: #d29324;
+  --border-base-success-default: #3f834d;
+  --border-inverse-success-default: #5a9f67;
+  --state-focus-color: #2440ff;
+  --shadow-sm: rgba(48, 48, 48, 0.06);
+  --shadow-md-contact: rgba(48, 48, 48, 0.05);
+  --shadow-md-ambient: rgba(48, 48, 48, 0.07);
+}
+
+/* Semantic, theme-independent */
+:root {
+  --state-focus-width: 2px;
+  --state-focus-offset: 2px;
+  --spacing-3xs: 2px;
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+  --spacing-4xl: 64px;
+  --spacing-5xl: 80px;
+  --spacing-6xl: 96px;
+  --spacing-7xl: 128px;
+  --size-xs: 16px;
+  --size-sm: 20px;
+  --size-md: 24px;
+  --size-lg: 32px;
+  --size-xl: 40px;
+  --size-2xl: 48px;
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --border-width-default: 1px;
+  --border-width-bold: 2px;
+  --font-family-body: 'Poppins';
+  --font-family-display: 'Bitter';
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+/*
+ * Component and Control status tokens that point at other tokens. Declared on every themed
+ * element as well as :root, so they re-resolve inside a Dark subtree.
+ */
+:root,
+[data-theme] {
+  --control-base-unchecked-default-background: var(--background-structure-base-neutral-default);
+  --control-base-unchecked-default-border: var(--border-base-neutral-bold);
+  --control-base-unchecked-hover-background: var(--background-structure-base-accent-subtle);
+  --control-base-unchecked-hover-border: var(--border-base-accent-default);
+  --control-base-unchecked-pressed-border: var(--border-base-accent-default);
+  --control-base-unchecked-disabled-background: var(--background-structure-base-neutral-subtle);
+  --control-base-unchecked-disabled-border: var(--border-base-neutral-default);
+  --control-base-checked-default-background: var(--background-structure-base-accent-bold);
+  --control-base-checked-default-ink: var(--ink-inverse-neutral-default);
+  --control-base-checked-hover-ink: var(--ink-inverse-neutral-default);
+  --control-base-checked-pressed-ink: var(--ink-inverse-neutral-default);
+  --control-base-checked-disabled-ink: var(--ink-base-neutral-subtle);
+
+  --control-status-unchecked-default-border: var(--control-base-unchecked-default-border);
+  --control-status-unchecked-hover-border: var(--control-base-unchecked-hover-border);
+  --control-status-unchecked-pressed-border: var(--control-base-unchecked-pressed-border);
+  --control-status-checked-default-border: var(--control-base-checked-default-background);
+  --control-status-checked-hover-border: var(--control-base-checked-hover-background);
+  --control-status-checked-pressed-border: var(--control-base-checked-pressed-background);
+}
+
+/* Component tokens with their own Light values */
+:root,
+[data-theme="light"] {
+  --control-base-unchecked-pressed-background: #e7defb;
+  --control-base-checked-hover-background: #5a2ec4;
+  --control-base-checked-pressed-background: #45239a;
+  --control-base-checked-disabled-background: #e3e3e3;
+}
+
+/* Dark */
+[data-theme="dark"] {
+  --background-surface-base: #131313;
+  --background-surface-inverse: #f4f4f4;
+  --background-structure-base-neutral-default: #252525;
+  --background-structure-inverse-neutral-default: #ffffff;
+  --background-structure-base-neutral-subtle: #1c1c1c;
+  --background-structure-inverse-neutral-subtle: #fafafa;
+  --background-structure-base-accent-subtle: #2e176a;
+  --background-structure-inverse-accent-subtle: #f3effd;
+  --background-structure-base-accent-bold: #e7defb;
+  --background-structure-inverse-accent-bold: #6b3fd9;
+  --background-structure-base-error-subtle: #401711;
+  --background-structure-inverse-error-subtle: #fcf1ef;
+  --background-structure-base-warning-subtle: #332309;
+  --background-structure-inverse-warning-subtle: #fcf5e6;
+  --background-structure-base-success-subtle: #13291a;
+  --background-structure-inverse-success-subtle: #eff6f0;
+  --ink-base-neutral-default: #fafafa;
+  --ink-inverse-neutral-default: #131313;
+  --ink-base-neutral-subtle: #a8a8a8;
+  --ink-inverse-neutral-subtle: #6e6e6e;
+  --ink-base-accent-default: #ffe066;
+  --ink-inverse-accent-default: #5a2ec4;
+  --ink-base-action-default: #8c9dff;
+  --ink-inverse-action-default: #1a33e6;
+  --ink-base-action-hover: #bcc6ff;
+  --ink-inverse-action-hover: #1527a8;
+  --ink-base-action-pressed: #dde2ff;
+  --ink-inverse-action-pressed: #111c6b;
+  --ink-base-error-default: #e5917f;
+  --ink-inverse-error-default: #7f2a1d;
+  --ink-base-warning-default: #e5af4b;
+  --ink-inverse-warning-default: #6b480d;
+  --ink-base-success-default: #85bc8f;
+  --ink-inverse-success-default: #265332;
+  --border-base-neutral-subtle: #303030;
+  --border-inverse-neutral-subtle: #ececec;
+  --border-base-neutral-default: #3d3d3d;
+  --border-inverse-neutral-default: #e3e3e3;
+  --border-base-accent-default: #b39af1;
+  --border-inverse-accent-default: #5a2ec4;
+  --border-base-error-default: #d56650;
+  --border-inverse-error-default: #be4630;
+  --border-base-warning-default: #d29324;
+  --border-inverse-warning-default: #b07812;
+  --border-base-success-default: #5a9f67;
+  --border-inverse-success-default: #3f834d;
+  --state-focus-color: #8c9dff;
+  --shadow-sm: rgba(19, 19, 19, 0.06);
+  --shadow-md-contact: rgba(19, 19, 19, 0.05);
+  --shadow-md-ambient: rgba(19, 19, 19, 0.07);
+  --control-base-unchecked-pressed-background: #45239a;
+  --control-base-checked-hover-background: #cfbdf7;
+  --control-base-checked-pressed-background: #b39af1;
+  --control-base-checked-disabled-background: #3d3d3d;
+}
+
+/* Control status: Error mode */
+[data-control-status="error"] {
+  --control-status-unchecked-default-border: var(--border-base-error-default);
+  --control-status-unchecked-hover-border: var(--border-base-error-default);
+  --control-status-unchecked-pressed-border: var(--border-base-error-default);
+  --control-status-checked-default-border: var(--border-base-error-default);
+  --control-status-checked-hover-border: var(--border-base-error-default);
+  --control-status-checked-pressed-border: var(--border-base-error-default);
+}

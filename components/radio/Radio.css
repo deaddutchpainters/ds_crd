@@ -1,0 +1,186 @@
+/* Radio. Values come from tokens/tokens.css; the Figma set forms/radio is the visual reference. */
+
+.ds-radio {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+  font-family: var(--font-family-body), system-ui, sans-serif;
+  color: var(--ink-base-neutral-default);
+}
+
+/* Group label: Label md */
+.ds-radio__legend {
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--font-weight-medium);
+  color: var(--ink-base-neutral-default);
+  overflow-wrap: anywhere;
+}
+
+/* Hint: Body sm */
+.ds-radio__hint {
+  margin: var(--spacing-3xs) 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: var(--font-weight-regular);
+  color: var(--ink-base-neutral-subtle);
+  overflow-wrap: anywhere;
+}
+
+/* F6: one option per row */
+.ds-radio__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+}
+
+.ds-radio__option {
+  display: flex;
+  align-items: flex-start; /* F7: the circle sits beside the first line */
+  gap: var(--spacing-xs);
+  cursor: pointer;
+}
+
+.ds-radio__control {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size-md);
+  height: var(--size-md);
+}
+
+/* Circle */
+.ds-radio__input {
+  appearance: none;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  width: var(--size-sm);
+  height: var(--size-sm);
+  border-radius: var(--radius-full);
+  border: var(--border-width-default) solid var(--control-status-unchecked-default-border);
+  background: var(--control-base-unchecked-default-background);
+  cursor: inherit;
+}
+
+/* Dot (F10) */
+.ds-radio__input::before {
+  content: '';
+  width: calc(var(--size-sm) - 2 * var(--spacing-2xs));
+  height: calc(var(--size-sm) - 2 * var(--spacing-2xs));
+  border-radius: var(--radius-full);
+  background: var(--control-base-checked-default-ink);
+  transform: scale(0);
+}
+
+.ds-radio__input:checked {
+  border-width: var(--border-width-bold);
+  border-color: var(--control-status-checked-default-border);
+  background: var(--control-base-checked-default-background);
+}
+
+.ds-radio__input:checked::before {
+  transform: scale(1);
+}
+
+/* Hover (S2) */
+.ds-radio__option:hover .ds-radio__input:not(:disabled) {
+  border-color: var(--control-status-unchecked-hover-border);
+  background: var(--control-base-unchecked-hover-background);
+}
+.ds-radio__option:hover .ds-radio__input:checked:not(:disabled) {
+  border-color: var(--control-status-checked-hover-border);
+  background: var(--control-base-checked-hover-background);
+}
+.ds-radio__option:hover .ds-radio__input:checked:not(:disabled)::before {
+  background: var(--control-base-checked-hover-ink);
+}
+
+/* Pressed (S3) */
+.ds-radio__option:active .ds-radio__input:not(:disabled) {
+  border-color: var(--control-status-unchecked-pressed-border);
+  background: var(--control-base-unchecked-pressed-background);
+}
+.ds-radio__option:active .ds-radio__input:checked:not(:disabled) {
+  border-color: var(--control-status-checked-pressed-border);
+  background: var(--control-base-checked-pressed-background);
+}
+.ds-radio__option:active .ds-radio__input:checked:not(:disabled)::before {
+  background: var(--control-base-checked-pressed-ink);
+}
+
+/* Focus (S4): the Focus ring effect style, around the circle */
+.ds-radio__input:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 var(--state-focus-offset) var(--background-structure-base-neutral-default),
+    0 0 0 calc(var(--state-focus-offset) + var(--state-focus-width)) var(--state-focus-color);
+}
+
+/* Disabled (S5, S7) */
+.ds-radio__input:disabled {
+  border-color: var(--control-base-unchecked-disabled-border);
+  background: var(--control-base-unchecked-disabled-background);
+}
+.ds-radio__input:checked:disabled {
+  border-color: var(--control-base-checked-disabled-background);
+  background: var(--control-base-checked-disabled-background);
+}
+.ds-radio__input:checked:disabled::before {
+  background: var(--control-base-checked-disabled-ink);
+}
+.ds-radio__option:has(.ds-radio__input:disabled) {
+  cursor: default;
+}
+.ds-radio__option:has(.ds-radio__input:disabled) .ds-radio__label,
+.ds-radio:disabled .ds-radio__legend {
+  color: var(--ink-base-neutral-subtle);
+}
+
+/* C1, C3: text wraps, never truncates, and lines up with itself, not the circle */
+.ds-radio__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3xs);
+  overflow-wrap: anywhere;
+}
+
+/* Option label: Body md */
+.ds-radio__label {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: var(--font-weight-regular);
+}
+
+/* Option description: Body sm */
+.ds-radio__description {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: var(--font-weight-regular);
+  color: var(--ink-base-neutral-subtle);
+}
+
+/* Error message (S9) */
+.ds-radio__error {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  margin: var(--spacing-sm) 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: var(--font-weight-regular);
+  color: var(--ink-base-error-default);
+  overflow-wrap: anywhere;
+}
+
+.ds-radio__error-icon {
+  flex: none;
+  width: var(--size-xs);
+  height: var(--size-xs);
+}

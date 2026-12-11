@@ -1,0 +1,89 @@
+/* Demo page only. Not part of the component. */
+body {
+  margin: 0;
+}
+
+.demo {
+  min-height: 100vh;
+  padding: var(--spacing-3xl);
+  background: var(--background-surface-base);
+  color: var(--ink-base-neutral-default);
+  font-family: var(--font-family-body), system-ui, sans-serif;
+}
+
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1040px;
+}
+
+.demo-header h1 {
+  margin: 0;
+  font-family: var(--font-family-display), Georgia, serif;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.demo-intro {
+  max-width: 1040px;
+  margin: var(--spacing-xs) 0 var(--spacing-2xl);
+  color: var(--ink-base-neutral-subtle);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-xl);
+  max-width: 1040px;
+  align-items: start;
+}
+
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border: var(--border-width-default) solid var(--border-base-neutral-default);
+  border-radius: var(--radius-md);
+  background: var(--background-structure-base-neutral-default);
+}
+
+.demo-narrow {
+  max-width: 240px;
+}
+
+.demo-step {
+  margin: 0 0 calc(-1 * var(--spacing-xs));
+  font-size: 13px;
+  color: var(--ink-base-neutral-subtle);
+}
+
+.demo-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.demo-button {
+  align-self: flex-start;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--background-structure-base-accent-bold);
+  color: var(--ink-inverse-neutral-default);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.demo-button:focus-visible {
+  outline: var(--state-focus-width) solid var(--state-focus-color);
+  outline-offset: var(--state-focus-offset);
+}
+
+.demo-note {
+  margin: 0;
+  color: var(--ink-base-neutral-subtle);
+}
